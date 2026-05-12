@@ -1,21 +1,24 @@
 #include <engine_core/Application.hpp>
+
 #include <GLFW/glfw3.h>
 #include <iostream>
+#include <spdlog/spdlog.h>
 
 namespace EngineCore {
     Application::Application() {
+        spdlog::info("Application initialized");
     }
 
     int Application::start(unsigned int window_width, unsigned int window_height, const char *window_title)
     {
         if (!glfwInit()) {
-            std::cerr << "Failed to initialize GLFW" << std::endl;
+            spdlog::error("Failed to initialize GLFW");
             return -1;
         }
 
         GLFWwindow* window = glfwCreateWindow(window_width, window_height, window_title, nullptr, nullptr);
         if (!window) {
-            std::cerr << "Failed to create GLFW window" << std::endl;
+            spdlog::error("Failed to create GLFW window");
             glfwTerminate();
             return -1;
         }
@@ -31,6 +34,8 @@ namespace EngineCore {
     }
 
     Application::~Application() {
+        spdlog::info("Application terminated");
+        glfwTerminate();
     }
 }
 

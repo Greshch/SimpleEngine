@@ -21,3 +21,7 @@ target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 # add glfw
 add_subdirectory(../external/glfw ${CMAKE_CURRENT_BINARY_DIR}/glfw)
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
+
+#add spdlog
+add_subdirectory(../external/spdlog ${CMAKE_CURRENT_BINARY_DIR}/spdlog)
+target_link_libraries(${PROJECT_NAME} PRIVATE spdlog)
