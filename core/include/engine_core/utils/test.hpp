@@ -2,7 +2,7 @@
 #define __TEST_HPP__
 
 namespace EngineCore {
-    void sayHello();
+    int checkGlfw();
 }
 
 #endif // __TEST_HPP__

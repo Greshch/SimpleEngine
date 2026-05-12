@@ -3,6 +3,5 @@
 
 int main() {
     std::cout << "Hello, Editor!" << std::endl;
-    EngineCore::sayHello();
-    return 0;
+    return EngineCore::checkGlfw();
 }
