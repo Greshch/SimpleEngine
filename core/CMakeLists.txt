@@ -2,9 +2,17 @@ cmake_minimum_required(VERSION 3.12 FATAL_ERROR)
 set(PROJECT_NAME engine_core)
 project(${PROJECT_NAME} LANGUAGES CXX)
 
+set(CORE_PUBLIC_INCLUDES
+    include/engine_core/Application.hpp
+)
+
+set(CORE_PRIVATE_SOURCES
+    src/engine_core/Application.cpp
+)
+
 add_library(${PROJECT_NAME} STATIC
-    src/engine_core/utils/test.cpp
-    include/engine_core/utils/test.hpp
+    ${CORE_PUBLIC_INCLUDES}
+    ${CORE_PRIVATE_SOURCES} 
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC include/)
