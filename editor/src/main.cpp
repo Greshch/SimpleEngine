@@ -6,7 +6,7 @@ class MyApp : public EngineCore::Application {
 public:
     void onUpdate() override {
         // Editor-specific update logic goes here
-        std::cout << "Editor Update Frame: " << frame++ << std::endl;
+        // std::cout << "Editor Update Frame: " << frame++ << std::endl;
     }
 
 private:

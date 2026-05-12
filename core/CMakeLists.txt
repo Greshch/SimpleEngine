@@ -4,10 +4,12 @@ project(${PROJECT_NAME} LANGUAGES CXX)
 
 set(CORE_PUBLIC_INCLUDES
     include/engine_core/Application.hpp
+    include/engine_core/Log.hpp
 )
 
 set(CORE_PRIVATE_SOURCES
     src/engine_core/Application.cpp
+    src/engine_core/Log.cpp
 )
 
 add_library(${PROJECT_NAME} STATIC
