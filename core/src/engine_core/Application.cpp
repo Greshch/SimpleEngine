@@ -1,5 +1,6 @@
 #include <engine_core/Application.hpp>
 
+#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <engine_core/Log.hpp>
 #include <iostream>
@@ -24,11 +25,18 @@ namespace EngineCore {
         }
         glfwMakeContextCurrent(window);
 
-        while (!glfwWindowShouldClose(window)) {
-            onUpdate();
+        if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+            LOG_ERROR("Failed to initialize GLAD");
+            glfwTerminate();
+            return -1;
+        }
 
+        glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+        while (!glfwWindowShouldClose(window)) {
+            glClear(GL_COLOR_BUFFER_BIT);
             glfwSwapBuffers(window);
             glfwPollEvents();
+            onUpdate();
         }
         return 0;
     }

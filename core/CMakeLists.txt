@@ -27,3 +27,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
 #add spdlog
 add_subdirectory(../external/spdlog ${CMAKE_CURRENT_BINARY_DIR}/spdlog)
 target_link_libraries(${PROJECT_NAME} PRIVATE spdlog)
+
+# add glad
+add_subdirectory(../external/glad ${CMAKE_CURRENT_BINARY_DIR}/glad)
+target_link_libraries(${PROJECT_NAME} PRIVATE glad)
