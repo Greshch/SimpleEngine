@@ -10,6 +10,7 @@ set(CORE_PUBLIC_INCLUDES
 set(CORE_PRIVATE_SOURCES
     src/engine_core/Application.cpp
     src/engine_core/Log.cpp
+    src/engine_core/Window.cpp
 )
 
 add_library(${PROJECT_NAME} STATIC
